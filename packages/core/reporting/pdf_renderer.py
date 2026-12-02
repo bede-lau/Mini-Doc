@@ -103,6 +103,15 @@ def render_report_pdf(report: Report, path: Path) -> Path:
         )
     )
 
+    styles.add(
+        ParagraphStyle(
+            name="TableHeader",
+            parent=styles["Small"],
+            fontName="Helvetica-Bold",
+            textColor=colors.white,
+        )
+    )
+
     def para(text: object, style: str = "BodyText", limit: int | None = None) -> Paragraph:
         return Paragraph(_plain(text, limit), styles[style])
 
@@ -115,7 +124,7 @@ def render_report_pdf(report: Report, path: Path) -> Path:
         if widths is None:
             total_width = 174 * mm
             widths = [total_width / max(len(columns), 1)] * len(columns)
-        data = [[para(c, "Small") for c in columns]]
+        data = [[para(c, "TableHeader") for c in columns]]
         for row in rows:
             data.append([para(row.get(c, ""), "Cell", 260) for c in columns])
         tbl = Table(data, colWidths=widths, repeatRows=1, hAlign="LEFT")
@@ -123,8 +132,6 @@ def render_report_pdf(report: Report, path: Path) -> Path:
             TableStyle(
                 [
                     ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#0F172A")),
-                    ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
-                    ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
                     ("VALIGN", (0, 0), (-1, -1), "TOP"),
                     ("GRID", (0, 0), (-1, -1), 0.25, colors.HexColor("#D6D3D1")),
                     ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#FAFAF9")]),
