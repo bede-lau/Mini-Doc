@@ -26,6 +26,7 @@ abstention ? audit-ready report ? reproducible benchmark.** No API key required
 | Registry | `packages/core/registry.py` | JSON doc registry (`data/registry.json`) |
 | Pipeline | `packages/core/pipeline.py` | shared parse?persist?chunk + index helpers (used by CLI and API) |
 | API | `services/api/` | `main.py` (app) ? `state.py` (cached registry/retriever) ? `routes/{documents,qa,reports,benchmarks}.py` |
+| Hosted showcase | `services/demo/`, `Dockerfile` | Read-only FastAPI app with two fixed synthetic PDFs, offline Q&A, static UI, and PDF/Markdown exports. |
 | Frontend | `apps/web/` | Next.js app router: `/` Library ? `/qa` ? `/reports` ? `/benchmark`; `lib/api.ts`, `lib/types.ts` |
 | Scripts | `scripts/` | `download_public_docs`, `parse_docs`, `index_docs`, `run_benchmark` (+ `common`) |
 | Tests | `tests/` | pytest behaviour suite (schemas, chunking, scoring, qa/abstention, hashing) |
@@ -50,6 +51,7 @@ abstention ? audit-ready report ? reproducible benchmark.** No API key required
 - **Provider resolution**: `Settings.effective_llm_provider` forces `offline`
   when no key is set or `EOS_FORCE_OFFLINE=true`. The benchmark is reproducible
   offline.
+- **Hosted showcase**: `services.demo.main:app` intentionally registers only read-only sample routes. Keep uploads, document and index writes, benchmark execution, and private data in the local workspace. The sample uses a curated question index and shares the local grounding contracts and report renderers.
 - **Benchmark integrity**: questions (`benchmark/*.csv`) are committed BEFORE
   results (`results/run_001/`). Never edit questions after seeing results.
 
@@ -69,6 +71,10 @@ python scripts/index_docs.py --parser hybrid
 # services
 uvicorn services.api.main:app --reload      # backend
 cd apps/web && npm install && npm run dev   # frontend
+
+# standalone public showcase
+docker build -t mini-doc-public-demo .
+docker run --rm -p 8000:8000 mini-doc-public-demo
 
 # eval
 python scripts/run_benchmark.py --run-id run_001

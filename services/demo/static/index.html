@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try Mini-Doc's evidence-grounded Q&A on a synthetic compliance bundle. Inspect the cited source page or download the evidence review.">
+  <title>Mini-Doc · Evidence Q&amp;A</title>
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="stylesheet" href="/assets/demo.css">
+  <script src="/assets/demo.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to evidence Q&amp;A</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="/" aria-label="Mini-Doc home"><span class="brand-mark" aria-hidden="true"></span>Mini-Doc</a>
+      <nav aria-label="Showcase">
+        <a href="#sources">Source library</a>
+        <a href="#report">Evidence report</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell" id="workspace">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">Cite the page.<br><em>Or abstain.</em></h1>
+        <p>Ask a question about a fictional compliance bundle, then follow the answer back to the page it came from.</p>
+      </div>
+      <div class="intro-note">
+        <span class="signal" aria-hidden="true"></span>
+        <div>
+          <p>Public demo</p>
+          <span>Synthetic sources · No sign-in</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <section class="panel ask-panel" aria-labelledby="ask-title">
+        <div class="panel-head">
+          <h2 id="ask-title">Evidence Q&amp;A</h2>
+        </div>
+
+        <form id="question-form">
+          <label for="question">Ask about the source bundle</label>
+          <div class="form-row">
+            <input id="question" name="question" type="text" placeholder="How often are privileged accounts reviewed?" maxlength="300" autocomplete="off" required aria-describedby="question-help">
+            <button class="primary" type="submit">Ask question <span class="arrow" aria-hidden="true"></span></button>
+          </div>
+          <p id="question-help" class="hint">Try a sample or a close variant. The demo recognizes a fixed set of question forms.</p>
+        </form>
+
+        <div class="samples">
+          <p class="label">Sample questions</p>
+          <ul id="sample-questions" aria-label="Sample questions"></ul>
+        </div>
+
+        <p id="status" class="status" role="status"></p>
+        <button id="retry" class="secondary" type="button" hidden>Retry loading sample</button>
+        <noscript><p>Enable JavaScript to try Q&amp;A. The evidence report is available below.</p></noscript>
+
+        <section id="answer-panel" class="result" aria-labelledby="answer-title" hidden>
+          <div class="answer-head">
+            <h3 id="answer-title">Answer</h3>
+            <span id="answer-status" class="result-state"></span>
+          </div>
+          <p id="answered-question" class="answered-question"></p>
+          <p id="answer-text" class="answer-text" aria-live="polite" aria-atomic="true"></p>
+          <h4 id="citation-title">Citations</h4>
+          <ul id="citations" class="citations" aria-labelledby="citation-title"></ul>
+          <details id="retrieval">
+            <summary id="retrieval-summary">Retrieved evidence</summary>
+            <div id="retrieved-chunks" class="chunks"></div>
+          </details>
+        </section>
+      </section>
+
+      <aside class="reference" aria-label="Supporting material">
+        <section class="panel" id="sources" aria-labelledby="sources-title">
+          <div class="panel-head">
+            <h2 id="sources-title">Source library</h2>
+            <p class="hint">Fictional internal policies used in this walkthrough.</p>
+          </div>
+          <ul id="source-list" class="source-list" aria-label="Source PDFs"></ul>
+        </section>
+
+        <section class="report" id="report" aria-labelledby="report-title">
+          <h2 id="report-title">Evidence report</h2>
+          <p>Review the bundle’s findings, page references and unresolved insurance question in one document.</p>
+          <div class="downloads">
+            <a class="report-pdf" href="/report.pdf" download>Download PDF <span class="download-icon" aria-hidden="true"></span></a>
+            <a class="report-md" href="/report.md" download>Markdown</a>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="shell footer">
+    <p>Mini-Doc uses fictional policies for this showcase.</p>
+    <a href="https://github.com/bede-lau/Mini-Doc">View project on GitHub <span class="external" aria-hidden="true"></span></a>
+  </footer>
+</body>
+</html>

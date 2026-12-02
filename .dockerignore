@@ -1,0 +1,9 @@
+*
+!Dockerfile
+!packages/
+!packages/**
+!services/
+!services/demo/
+!services/demo/**
+**/__pycache__/
+**/*.pyc

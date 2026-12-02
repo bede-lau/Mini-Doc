@@ -12,7 +12,7 @@
   <img alt="Docling and pdfplumber" src="https://img.shields.io/badge/parse-Docling%20%2B%20pdfplumber-111111?style=flat-square">
   <img alt="bge-small-en-v1.5" src="https://img.shields.io/badge/embeddings-bge--small--en--v1.5%20%C2%B7%20384d-111111?style=flat-square">
   <img alt="offline by default" src="https://img.shields.io/badge/LLM-offline%20by%20default-19c37d?style=flat-square&color=0b3d31">
-  <img alt="46 pytest functions" src="https://img.shields.io/badge/pytest-46%20test%20functions-111111?style=flat-square">
+  <img alt="49 pytest functions" src="https://img.shields.io/badge/pytest-49%20test%20functions-111111?style=flat-square">
   <img alt="MIT" src="https://img.shields.io/badge/license-MIT-111111?style=flat-square">
 </p>
 
@@ -20,6 +20,21 @@ No logo or screenshots are committed in this repository. The walkthrough is a sc
 
 ---
 
+
+## ▍Public showcase
+
+The public demo opens straight to Evidence Q&A with two fictional policies. Start with the privileged account review question for a cited answer. Then try the insurance deductible question to see it abstain. Each citation opens the synthetic source PDF at the cited page. The evidence review is available as PDF and Markdown.
+
+The demo uses a fixed corpus and recognizes the example questions and a bounded set of phrasings. It runs the core offline answerer and report renderers. The full local workspace below provides PDF ingestion, parsing, indexing and benchmarks.
+
+Run the same standalone showcase locally:
+
+```bash
+docker build -t mini-doc-public-demo .
+docker run --rm -p 8000:8000 mini-doc-public-demo
+```
+
+Open `http://localhost:8000/`. A hosted service can use the root Dockerfile, its injected `PORT` and the `GET /health` readiness check. The public service needs no API keys, Qdrant, model downloads or storage volume.
 
 ## ▍Project gallery
 
@@ -154,7 +169,7 @@ History: `5c8e89c` (2026-07-04 03:19 +0800) adds the question set and scoring sc
 
 <a id="the-demo"></a>
 
-## ▍The demo
+## ▍The full local demo
 
 Nothing in the repo is a screenshot, Loom, or MP4. [`examples/demo_script.md`](examples/demo_script.md) is a five-minute presenter script. [`examples/sample_compliance_report.md`](examples/sample_compliance_report.md) is hand-authored to show the template. Its header says the figures were not extracted by a live run. A generated report is whatever `POST /reports/generate` writes under `results/reports/` (gitignored).
 
@@ -314,7 +329,7 @@ pip install pytest
 pytest -q
 ```
 
-`tests/` has 46 `test_*` functions: schemas and grounding, chunking, hybrid and Docling parser behaviour, offline and API-path QA, scoring, hashing, Qdrant search shape, report PDF bytes, document delete, benchmark delete. This README does not claim a current pass/fail; there is no CI config in the repo.
+`tests/` has 49 `test_*` functions: schemas and grounding, chunking, hybrid and Docling parser behaviour, offline and API-path QA, scoring, hashing, Qdrant search shape, report PDF bytes, document delete, benchmark delete, and public showcase grounding and exports. This README does not claim a current pass/fail; there is no CI config in the repo.
 
 ---
 
@@ -374,7 +389,7 @@ Listed because the current code and the older README both name them. None of the
 
 ## ▍What this is, and isn't
 
-- A local single-user demo. No authentication, no tenancy, no deployment target.
+- The full local workspace is single-user. The public showcase is a separate read-only service for the fixed synthetic bundle.
 - Public PDFs listed in the manifest, plus whatever you upload. The sample report is hand-written.
 - Offline answers are sentences copied from retrieved chunks, chosen by term overlap. They do not recompute a figure or join two passages into a new sentence. The committed run's manual columns are empty for that reason: a human still has to say whether the quoted sentence answered the question.
 - Abstention is implemented and unit-tested. On the committed offline run it did not fire: zero `insufficient_evidence` answers, including the five questions labelled to abstain.
