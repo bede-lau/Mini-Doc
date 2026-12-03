@@ -16,7 +16,6 @@ from services.demo.corpus import DOCUMENTS, GAP_QUESTION, answer_question
 from services.demo.exports import report_files, source_pdf
 
 STATIC_DIR = Path(__file__).with_name("static")
-DEFAULT_QUESTION = DOCUMENTS[0].pages[0].question
 MAX_BODY_BYTES = 4096
 
 
@@ -79,7 +78,6 @@ def sample() -> dict:
             }
             for document in DOCUMENTS
         ],
-        "initial_answer": answer_question(DEFAULT_QUESTION),
     }
 
 

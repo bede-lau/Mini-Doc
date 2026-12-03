@@ -25,7 +25,6 @@ const states = {
 };
 
 let pendingQuestion;
-let hasSubmitted = false;
 
 function element(tag, text = "", className = "") {
   const node = document.createElement(tag);
@@ -76,9 +75,11 @@ function renderAnswer(answer) {
       );
     }
   }
+}
 
+function updateSelectedQuestion() {
   for (const [value, button] of sampleButtons) {
-    button.setAttribute("aria-pressed", String(answer.question === value));
+    button.setAttribute("aria-pressed", String(question.value === value));
   }
 }
 
@@ -91,7 +92,6 @@ async function ask(value) {
     return;
   }
 
-  hasSubmitted = true;
   pendingQuestion?.abort();
   const controller = new AbortController();
   pendingQuestion = controller;
@@ -147,7 +147,8 @@ async function loadSample() {
       choice.setAttribute("aria-pressed", "false");
       choice.addEventListener("click", () => {
         question.value = example.question;
-        ask(example.question);
+        updateSelectedQuestion();
+        question.focus();
       });
       sampleButtons.set(example.question, choice);
       const item = element("li");
@@ -175,11 +176,7 @@ async function loadSample() {
 
     samples.replaceChildren(...choiceItems);
     sources.replaceChildren(...sourceItems);
-    if (!hasSubmitted) {
-      question.value = sample.initial_answer.question;
-      renderAnswer(sample.initial_answer);
-      status.textContent = "";
-    }
+    updateSelectedQuestion();
   } catch {
     status.textContent = "Could not load the suggested questions and source library.";
     retry.hidden = false;
@@ -190,5 +187,9 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
   ask(question.value);
 });
-retry.addEventListener("click", loadSample);
+question.addEventListener("input", updateSelectedQuestion);
+retry.addEventListener("click", () => {
+  status.textContent = "";
+  loadSample();
+});
 loadSample();
