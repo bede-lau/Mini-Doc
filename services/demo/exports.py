@@ -151,7 +151,7 @@ def report_data(source_files: dict[str, bytes]) -> Report:
 
     return Report(
         report_id="CIR-SAMPLE-01",
-        prepared_for="Mini-Doc public showcase",
+        prepared_for="Mini-Doc",
         prepared_date=datetime.now(UTC).date().isoformat(),
         document_bundle="Access and incident response",
         documents=inventory,
@@ -166,9 +166,9 @@ def report_data(source_files: dict[str, bytes]) -> Report:
             title="Scope and Limitations",
             bullets=[
                 "Each reviewed passage is reproduced on the cited page of a fictional source PDF.",
-                "The hosted demo uses a fixed question index with a small set of supported phrasings.",
+                "The review uses a fixed index of supported question forms.",
                 "A retrieval score of 1.0 represents an exact match to an indexed question.",
-                "Conflict detection was outside the scope of this sample review.",
+                "Conflict detection was outside the scope of this review.",
             ],
         ),
         inventory=ReportSection(
@@ -181,7 +181,7 @@ def report_data(source_files: dict[str, bytes]) -> Report:
         missing=missing,
         evidence_table_rows=rows,
         retrieval_log=retrieval_log,
-        benchmark_summary="The public sample bundle is separate from the full local benchmark.",
+        benchmark_summary="This source bundle has no benchmark results.",
         config=ReportConfig(
             parser="curated one-page passages",
             embedding_model="none",

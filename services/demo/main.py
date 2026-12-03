@@ -32,7 +32,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="Mini-Doc Public Demo",
+    title="Mini-Doc",
     lifespan=lifespan,
     docs_url=None,
     redoc_url=None,
@@ -103,7 +103,7 @@ async def ask(request: Request) -> Answer:
 def source(request: Request, filename: str) -> Response:
     pdf = request.app.state.sources.get(filename)
     if pdf is None:
-        raise HTTPException(status_code=404, detail="Sample source not found.")
+        raise HTTPException(status_code=404, detail="Source not found.")
     return Response(
         pdf,
         media_type="application/pdf",

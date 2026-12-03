@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Try Mini-Doc's evidence-grounded Q&A on a synthetic compliance bundle. Inspect the cited source page or download the evidence review.">
+  <meta name="description" content="Ask questions about compliance documents, inspect cited pages, and download an evidence review.">
   <title>Mini-Doc · Evidence Q&amp;A</title>
   <link rel="icon" type="image/png" href="/assets/favicon.png">
-  <link rel="stylesheet" href="/assets/demo.css">
-  <script src="/assets/demo.js" defer></script>
+  <link rel="stylesheet" href="/assets/workspace.css">
+  <script src="/assets/workspace.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#workspace">Skip to evidence Q&amp;A</a>
   <header class="masthead">
     <div class="shell masthead-inner">
       <a class="brand" href="/" aria-label="Mini-Doc home"><span class="brand-mark" aria-hidden="true"></span>Mini-Doc</a>
-      <nav aria-label="Showcase">
+      <nav aria-label="Primary navigation">
         <a href="#sources">Source library</a>
         <a href="#report">Evidence report</a>
       </nav>
@@ -26,13 +26,6 @@
       <div>
         <h1 id="title">Cite the page.<br><em>Or abstain.</em></h1>
         <p>Ask a question about a fictional compliance bundle, then follow the answer back to the page it came from.</p>
-      </div>
-      <div class="intro-note">
-        <span class="signal" aria-hidden="true"></span>
-        <div>
-          <p>Public demo</p>
-          <span>Synthetic sources · No sign-in</span>
-        </div>
       </div>
     </section>
 
@@ -48,16 +41,16 @@
             <input id="question" name="question" type="text" placeholder="How often are privileged accounts reviewed?" maxlength="300" autocomplete="off" required aria-describedby="question-help">
             <button class="primary" type="submit">Ask question <span class="arrow" aria-hidden="true"></span></button>
           </div>
-          <p id="question-help" class="hint">Try a sample or a close variant. The demo recognizes a fixed set of question forms.</p>
+          <p id="question-help" class="hint">Choose a suggested question or enter a similar one.</p>
         </form>
 
         <div class="samples">
-          <p class="label">Sample questions</p>
-          <ul id="sample-questions" aria-label="Sample questions"></ul>
+          <p class="label">Suggested questions</p>
+          <ul id="sample-questions" aria-label="Suggested questions"></ul>
         </div>
 
         <p id="status" class="status" role="status"></p>
-        <button id="retry" class="secondary" type="button" hidden>Retry loading sample</button>
+        <button id="retry" class="secondary" type="button" hidden>Retry loading questions</button>
         <noscript><p>Enable JavaScript to try Q&amp;A. The evidence report is available below.</p></noscript>
 
         <section id="answer-panel" class="result" aria-labelledby="answer-title" hidden>
@@ -80,7 +73,7 @@
         <section class="panel" id="sources" aria-labelledby="sources-title">
           <div class="panel-head">
             <h2 id="sources-title">Source library</h2>
-            <p class="hint">Fictional internal policies used in this walkthrough.</p>
+            <p class="hint">Fictional internal policies.</p>
           </div>
           <ul id="source-list" class="source-list" aria-label="Source PDFs"></ul>
         </section>
@@ -98,7 +91,6 @@
   </main>
 
   <footer class="shell footer">
-    <p>Mini-Doc uses fictional policies for this showcase.</p>
     <a href="https://github.com/bede-lau/Mini-Doc">View project on GitHub <span class="external" aria-hidden="true"></span></a>
   </footer>
 </body>

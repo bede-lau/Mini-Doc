@@ -67,7 +67,7 @@ function renderAnswer(answer) {
   retrievalSummary.textContent = `Retrieved evidence (${count})`;
   chunks.replaceChildren();
   if (count === 0) {
-    chunks.append(element("p", "No matching passages were retrieved from the sample bundle."));
+    chunks.append(element("p", "No matching passages were found in the source library."));
   } else {
     for (const hit of answer.retrieved_chunks) {
       chunks.append(
@@ -181,7 +181,7 @@ async function loadSample() {
       status.textContent = "";
     }
   } catch {
-    status.textContent = "Could not load the sample questions and source library.";
+    status.textContent = "Could not load the suggested questions and source library.";
     retry.hidden = false;
   }
 }
