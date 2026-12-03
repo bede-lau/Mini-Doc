@@ -32,14 +32,14 @@ def source_pdf(document: Document) -> bytes:
     output = BytesIO()
     pdf = canvas.Canvas(output, pagesize=A4, invariant=True)
     pdf.setTitle(document.title)
-    pdf.setAuthor("Mini-Doc sample corpus")
+    pdf.setAuthor("Mini-Doc")
     width, height = A4
     left = 54
     text_style = ParagraphStyle("Source", fontName="Helvetica", fontSize=13, leading=20)
     for number, page in enumerate(document.pages, 1):
         pdf.setFillColor(colors.HexColor("#08614f"))
         pdf.setFont("Helvetica-Bold", 10)
-        pdf.drawString(left, height - 70, "MINI-DOC  /  SYNTHETIC SAMPLE")
+        pdf.drawString(left, height - 70, "MINI-DOC  /  FICTIONAL SOURCE DOCUMENT")
         pdf.setFillColor(colors.HexColor("#17221f"))
         pdf.setFont("Helvetica-Bold", 24)
         pdf.drawString(left, height - 118, document.title)
@@ -106,7 +106,7 @@ def report_data(source_files: dict[str, bytes]) -> Report:
             missing.append(
                 ReportMissingItem(
                     missing_item=answer.question,
-                    why_it_matters="The sample bundle contains no insurance policy.",
+                    why_it_matters="The source bundle contains no insurance policy.",
                     required_source="An insurance policy including the deductible schedule.",
                 )
             )
@@ -153,6 +153,7 @@ def report_data(source_files: dict[str, bytes]) -> Report:
         report_id="CIR-SAMPLE-01",
         prepared_for="Mini-Doc",
         prepared_date=datetime.now(UTC).date().isoformat(),
+        confidentiality="Fictional source material",
         document_bundle="Access and incident response",
         documents=inventory,
         executive_summary=ReportSection(
